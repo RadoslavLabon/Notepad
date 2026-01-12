@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Editácia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input 
+      label="Titul" 
+      labelPlacement="floating"
+      placeholder="Zadaj názov" 
+      [(ngModel)]="title">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-textarea
+      label="Obsah"
+      labelPlacement="floating"
+      placeholder="Sem píš text..."
+      auto-grow="true"
+      rows="10"
+      [(ngModel)]="content"
+    ></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="save()">
+    Uložiť
+  </ion-button>
+
+  <ion-button
+    *ngIf="index >= 0"
+    expand="block"
+    color="danger"
+    class="ion-margin-top"
+    (click)="delete()"
+  >
+    Zmazať
+  </ion-button>
+</ion-content>
